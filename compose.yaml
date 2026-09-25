@@ -1,0 +1,6 @@
+services:
+  landing:
+    build: .
+    ports:
+      - "${LANDING_PORT:-8082}:8080"
+    restart: unless-stopped

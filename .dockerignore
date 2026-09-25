@@ -1,0 +1,7 @@
+.claude
+*.log
+Dockerfile
+compose.yaml
+.dockerignore
+serve.mjs
+README.md

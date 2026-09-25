@@ -1,0 +1,9 @@
+*.log
+*.local
+.DS_Store
+.vscode/*
+.idea
+
+# Локальные настройки Claude Code
+.claude/settings.local.json
+.claude/worktrees
