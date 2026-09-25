@@ -11,7 +11,7 @@ docker compose up -d --build
 Лендинг откроется на http://localhost:8082 (другой порт — `LANDING_PORT=9000 docker compose up -d`). Остановить — `docker compose down`.
 После правок в файлах пересоберите образ той же командой `up -d --build`.
 
-Внутри nginx (непривилегированный, без root) раздаёт `index.html`, `privacy.html` и `assets/`. Проверка здоровья — `GET /healthz`. Служебные файлы (`Dockerfile`, `nginx.conf` и т. п.) в образ не попадают.
+Внутри nginx (непривилегированный, без root) раздаёт `index.html`, `privacy.html` и `assets/`. Проверка здоровья — `GET /healthz`. Заголовки безопасности (CSP и др.) — в `security-headers.conf`: если заявки будут уходить на другой домен, добавьте его в `connect-src`. Служебные файлы (`Dockerfile`, `nginx.conf` и т. п.) в образ не попадают.
 
 ## Без Docker
 

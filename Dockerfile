@@ -6,6 +6,7 @@ USER root
 RUN apk upgrade --no-cache
 USER 101
 COPY --chown=101:101 nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chown=101:101 security-headers.conf /etc/nginx/security-headers.conf
 COPY --chown=101:101 index.html privacy.html /usr/share/nginx/html/
 COPY --chown=101:101 assets /usr/share/nginx/html/assets
 EXPOSE 8080

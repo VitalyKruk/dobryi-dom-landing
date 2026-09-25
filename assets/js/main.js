@@ -160,12 +160,12 @@
     li.className = "pet"
     li.innerHTML =
       '<div class="pet__photo">' +
-        '<img src="' + photoUrl(pet, 480, 360) + '" srcset="' + photoUrl(pet, 480, 360) + " 1x, " + photoUrl(pet, 960, 720) + ' 2x" alt="' +
+        '<img src="' + escapeHtml(photoUrl(pet, 480, 360)) + '" srcset="' + escapeHtml(photoUrl(pet, 480, 360) + " 1x, " + photoUrl(pet, 960, 720) + " 2x") + '" alt="' +
           escapeHtml(speciesText(pet) + " " + pet.name) + '" width="480" height="360" loading="lazy">' +
         (isNew(pet) ? '<span class="badge-new">Новенький</span>' : "") +
       "</div>" +
       '<div class="pet__body">' +
-        '<h3 class="pet__name"><button type="button" class="pet__open" data-pet="' + pet.id + '">' + escapeHtml(pet.name) + "</button></h3>" +
+        '<h3 class="pet__name"><button type="button" class="pet__open" data-pet="' + escapeHtml(pet.id) + '">' + escapeHtml(pet.name) + "</button></h3>" +
         '<p class="pet__meta">' + speciesText(pet) + " · " + ageText(pet.born) + " · " + escapeHtml(pet.breed) + "</p>" +
         '<ul class="tags">' + pet.traits.slice(0, 3).map(function (t) { return "<li>" + escapeHtml(t) + "</li>" }).join("") + "</ul>" +
         '<p class="pet__cta" aria-hidden="true">Узнать историю ' + icon("arrow") + "</p>" +
@@ -350,14 +350,14 @@
         ul.innerHTML = list.map(function (m) {
           var p = m.pet
           return '<li class="match">' +
-            '<img src="' + photoUrl(p, 144, 144) + '" alt="" width="72" height="72" loading="lazy">' +
+            '<img src="' + escapeHtml(photoUrl(p, 144, 144)) + '" alt="" width="72" height="72" loading="lazy">' +
             "<div>" +
               '<div class="match__top"><span class="match__name">' + escapeHtml(p.name) + '</span><span class="match__score">' + m.score + "% совпадение</span></div>" +
               '<p class="match__why">' + escapeHtml(speciesText(p) + ", " + ageText(p.born)) + (m.why.length ? " · " + escapeHtml(m.why.join(", ")) : "") + "</p>" +
             "</div>" +
             '<div class="match__actions">' +
-              '<button type="button" class="btn btn--primary" data-choose="' + p.id + '">Познакомиться</button>' +
-              '<button type="button" class="btn btn--ghost" data-open="' + p.id + '">Подробнее</button>' +
+              '<button type="button" class="btn btn--primary" data-choose="' + escapeHtml(p.id) + '">Познакомиться</button>' +
+              '<button type="button" class="btn btn--ghost" data-open="' + escapeHtml(p.id) + '">Подробнее</button>' +
             "</div>" +
           "</li>"
         }).join("")
@@ -402,7 +402,7 @@
         '<div class="review__stars" role="img" aria-label="Оценка 5 из 5">★★★★★</div>' +
         "<blockquote><p>" + escapeHtml(r.text) + "</p></blockquote>" +
         "<figcaption>" +
-          '<img src="' + photoUrl(photo, 112, 112) + '" alt="' + escapeHtml(r.pet) + ' дома" width="56" height="56" loading="lazy">' +
+          '<img src="' + escapeHtml(photoUrl(photo, 112, 112)) + '" alt="' + escapeHtml(r.pet) + ' дома" width="56" height="56" loading="lazy">' +
           '<div><div class="review__name">' + escapeHtml(r.name) + '</div><div class="review__pet">забрали ' + escapeHtml(r.pet) + "</div></div>" +
         "</figcaption>" +
       "</figure>"
